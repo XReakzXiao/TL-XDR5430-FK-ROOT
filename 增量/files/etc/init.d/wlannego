@@ -1,0 +1,22 @@
+#!/bin/sh /etc/rc.common
+# Local read-only helper for the wireless settings "查看当前协商速度" button
+# and the signal strength plugin's current-TX-power/manual-power support.
+
+START=90
+
+start() {
+    [ -x /usr/sbin/wlannego ] || return 1
+    /sbin/start-stop-daemon -S -b -x /usr/sbin/wlannego -m -p /var/run/wlannego.pid
+    if [ -x /etc/wlan_power_guard.sh ]; then
+        /sbin/start-stop-daemon -S -b -x /bin/sh -m -p /var/run/wlan_power_guard.pid -- /etc/wlan_power_guard.sh
+    fi
+}
+
+stop() {
+    if [ -f /var/run/wlan_power_guard.pid ]; then
+        /sbin/start-stop-daemon -K -p /var/run/wlan_power_guard.pid
+        rm -f /var/run/wlan_power_guard.pid
+    fi
+    /sbin/start-stop-daemon -K -p /var/run/wlannego.pid
+    rm -f /var/run/wlannego.pid
+}

@@ -1,0 +1,68 @@
+#!/bin/sh
+DAEMON=/usr/sbin/dropbearmulti
+KEY_RSA=/etc/dropbear_host_rsa
+KEY_ECDSA=/etc/dropbear_host_ecdsa
+PID=/tmp/dropbear.pid
+PORT=2222
+LANIP=192.168.5.2
+
+apply_rules() {
+    /usr/sbin/iptables -C INPUT -p tcp --dport "$PORT" -j SSHD_LAN 2>/dev/null && \
+    /usr/sbin/iptables -C SSHD_LAN -i br-lan -s 192.168.5.0/24 -p tcp --dport "$PORT" -j ACCEPT 2>/dev/null && \
+    /usr/sbin/iptables -C SSHD_LAN -j DROP 2>/dev/null && return 0
+    /usr/sbin/iptables -N SSHD_LAN 2>/dev/null
+    /usr/sbin/iptables -F SSHD_LAN 2>/dev/null
+    /usr/sbin/iptables -A SSHD_LAN -i br-lan -s 192.168.5.0/24 -p tcp --dport "$PORT" -j ACCEPT 2>/dev/null
+    /usr/sbin/iptables -A SSHD_LAN -j DROP 2>/dev/null
+    /usr/sbin/iptables -C INPUT -p tcp --dport "$PORT" -j SSHD_LAN 2>/dev/null || /usr/sbin/iptables -I INPUT 1 -p tcp --dport "$PORT" -j SSHD_LAN 2>/dev/null
+}
+
+start_guard() {
+    if [ -s /tmp/ssh_guard.pid ]; then
+        gp="$(cat /tmp/ssh_guard.pid)"
+        [ -n "$gp" ] && kill -0 "$gp" 2>/dev/null && return 0
+    fi
+    (
+        while true; do
+            apply_rules
+            sleep 5
+        done
+    ) >/dev/null 2>&1 &
+    echo "$!" > /tmp/ssh_guard.pid
+}
+
+start() {
+    [ -x "$DAEMON" ] || return 1
+    [ -s "$KEY_RSA" ] || return 1
+    [ -s "$KEY_ECDSA" ] || return 1
+    if [ -s "$PID" ]; then
+        p="$(cat "$PID")"
+        if [ -n "$p" ] && kill -0 "$p" 2>/dev/null; then
+            start_guard
+            return 0
+        fi
+    fi
+    # Wait for the LAN address at boot; rcS runs S99zdropbear last.
+    i=0
+    while ! /sbin/ifconfig br-lan 2>/dev/null | grep -q '192.168.5.2'; do
+        i=$((i+1))
+        [ "$i" -gt 30 ] && break
+        sleep 1
+    done
+    apply_rules
+    "$DAEMON" dropbear -r "$KEY_RSA" -r "$KEY_ECDSA" -p "$LANIP:$PORT" -P "$PID" -K 300 -T 5
+    start_guard
+}
+
+stop() {
+    [ -s /tmp/ssh_guard.pid ] && kill "$(cat /tmp/ssh_guard.pid)" 2>/dev/null
+    rm -f /tmp/ssh_guard.pid
+    [ -s "$PID" ] && kill "$(cat "$PID")" 2>/dev/null
+    rm -f "$PID"
+}
+
+case "$1" in
+    stop) stop ;;
+    restart) stop; sleep 1; start ;;
+    *) start ;;
+esac

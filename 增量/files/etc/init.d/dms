@@ -1,0 +1,32 @@
+#!/bin/sh /etc/rc.common
+# Copyright (C) 2006-2012 OpenWrt.org
+
+# Start AFTER overlayfs is ready in case plugin install failure
+START=30
+
+start() {
+	local linkdir=/tmp/usr/bin
+	[ -e /proc/sys/kernel/core_pattern ] && {
+		ulimit -c unlimited
+		echo '/tmp/%e.%p.%s.%t.core' > /proc/sys/kernel/core_pattern
+	}
+
+	# create dir for dms cmd symlinks
+	[ ! -d "$linkdir" ] && mkdir -p "$linkdir"
+
+	# Run a patched copy from tmpfs; the read-only original /bin/dms stays untouched.
+	# Patch: IsBandWidthLegal() 5G comparison 3 -> 5 (allow explicit 160 MHz).
+	PATCHED=/tmp/dms
+	if cp /bin/dms "$PATCHED" && \
+	   dd if=/etc/dms-160.patch of="$PATCHED" bs=1 seek=3516404 conv=notrunc 2>/dev/null && \
+	   chmod 755 "$PATCHED"; then
+		echo "dms-160: starting patched DMS" > /dev/console
+		"$PATCHED" || {
+			echo "dms-160: patched DMS failed, falling back to original" > /dev/console
+			/bin/dms
+		}
+	else
+		echo "dms-160: patch failed, falling back to original DMS" > /dev/console
+		/bin/dms
+	fi
+}

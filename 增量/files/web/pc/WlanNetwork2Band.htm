@@ -1,0 +1,582 @@
+
+
+<div id="hcCo" class="hcCo">
+    <div id="wifiSwitchDiv" class="disNone">
+        <div class="title">
+            <label class="title">{%label.wifiSwitch%}</label>
+            <i class="helpBtn" helpstr="wlanSwitch"></i>
+        </div>
+        <div class="block">
+            <div id="wifiSwitchUnity" class="disNone">
+                <ul class="gridLine gridLineA">
+                    <label class="desLblA desLblWU" style="width: 268px">{%label.wifiSwitch%}</label>
+                    <input id="wifiSwitchOnAll" name="wifiSwitchAll" class="switchRadio" type="radio" /><label class="noteLbl" for="wifiSwitchOnAll">{%label.openStr%}</label>
+                    <input id="wifiSwitchOffAll" name="wifiSwitchAll" class="switchRadio switchRadioR" type="radio" /><label class="noteLbl" for="wifiSwitchOffAll">{%label.closeStr%}</label>
+                </ul>
+				<p class="help_tip disNone" style="width: 258px" id="wifiSwitchOffTip">{%label.wifiSwitchOffTip%}</p>
+            </div>
+            <div id="wifiSwitchSplit" class="disNone">
+                <ul class="gridLine gridLineA">
+                    <label class="desLblA">{%label.wifiSwitchAll2g%}</label>
+                    <input id="wifiSwitchOnAll2g" name="wifiSwitchAll2g" class="switchRadio" type="radio" /><label class="noteLbl" for="wifiSwitchOnAll2g">{%label.openStr%}</label>
+                    <input id="wifiSwitchOffAll2g" name="wifiSwitchAll2g" class="switchRadio switchRadioR" type="radio" /><label class="noteLbl" for="wifiSwitchOffAll2g">{%label.closeStr%}</label>
+                </ul>
+                <ul class="gridLine gridLineA">
+                    <label class="desLblA">{%label.wifiSwitchAll5g%}</label>
+                    <input id="wifiSwitchOnAll5g" name="wifiSwitchAll5g" class="switchRadio" type="radio" /><label class="noteLbl" for="wifiSwitchOnAll5g">{%label.openStr%}</label>
+                    <input id="wifiSwitchOffAll5g" name="wifiSwitchAll5g" class="switchRadio switchRadioR" type="radio" /><label class="noteLbl" for="wifiSwitchOffAll5g">{%label.closeStr%}</label>
+                </ul>
+            </div>
+            <div class="blockFuncA">
+                <input id="saveAll" type="button" value="{%btn.save%}" class="btnA subBtn" />
+            </div>
+        </div>
+    </div>
+    <div class="title disNone wifiUnite">
+        <label class="title">{%label.wifiSet%}</label>
+    </div>
+    <div class="block disNone wifiUnite">
+
+        <div id="wlanNegoBox">
+            <input id="wlanNegoBtn" type="button" class="btnA subBtn" value="查看当前协商速度" />
+            <table id="wlanNegoTbl" class="dataGrid">
+                <tbody>
+                    <tr class="dataGrid_header_tr">
+                        <td style="width:30%">当前协商速率</td>
+                        <td style="width:35%">协商频宽</td>
+                        <td style="width:35%">实际工作模式</td>
+                    </tr>
+                    <tr>
+                        <td>2.4G</td>
+                        <td id="wlanNegoBw24"></td>
+                        <td id="wlanNegoMode24"></td>
+                    </tr>
+                    <tr>
+                        <td>5G</td>
+                        <td id="wlanNegoBw5"></td>
+                        <td id="wlanNegoMode5"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <ul class="gridLine gridLineA gridLineBs">
+            <label class="desLblA">{%label.wifiUnite%}</label>
+            <input id="wifiUniteOn" name="wifiUnite" class="switchRadio" type="radio" /><label class="noteLbl" for="wifiUniteOn">{%label.openStr%}</label>
+            <input id="wifiUniteOff" name="wifiUnite" class="switchRadio switchRadioR" type="radio" /><label class="noteLbl" for="wifiUniteOff">{%label.closeStr%}</label>
+            <p id="bsTip">{%label.bsHelp%}</p>
+        </ul>
+        <ul class="gridLine gridLineA gridLineB2 gridLineMLO disNone">
+            <label class="desLblA">{%label.mlo%}</label>
+            <input id="mloSwitchOn" name="mloSwitch" class="switchRadio" type="radio" /><label class="noteLbl" for="mloSwitchOn">{%label.openStr%}</label>
+            <input id="mloSwitchOff" name="mloSwitch" class="switchRadio switchRadioR" type="radio" /><label class="noteLbl" for="mloSwitchOff">{%label.closeStr%}</label>
+            <span class="mloTip">{%label.mloTip1%}</span>
+            <span class="mloTip">{%label.mloTip2%}</span>
+        </ul>
+        <div class="blockFuncA">
+            <input id="saveBasic" type="button" value="{%btn.save%}" class="btnA subBtn" />
+        </div>
+    </div>
+    <div class="title">
+        <label class="title">{%label.wifiSet2G%}</label>
+        <i class="helpBtn" id="wlanHelp"></i>
+    </div>
+    <div class="block">
+        <ul class="gridLine gridLineA">
+            <label class="desLblA">{%label.wlanEnabled%}</label>
+            <input id="wifiSwitchOn" name="wifiSwitch" class="switchRadio" type="radio" /><label class="noteLbl" for="wifiSwitchOn">{%label.openStr%}</label>
+            <input id="wifiSwitchOff" name="wifiSwitch" class="switchRadio switchRadioR" type="radio" /><label class="noteLbl" for="wifiSwitchOff">{%label.closeStr%}</label>
+        </ul>
+        <ul class="gridLine gridLineA gridLineA2">
+            <label class="desLblA" for="ssid">{%label.wirelessName%}</label>
+            <li class="textConA textCon"><input id="ssid" class="textA text hoverBd" maxLength="32" /><i class="tip"></i></li>
+            <input id="ssidBrd" class="checkbox wlanBroadCase" type="checkbox" />
+            <label class="noteLbl" for="ssidBrd">{%label.wirelessSsidBrd%}</label>
+        </ul>
+        <ul id="pwdLine" class="gridLine gridLineA">
+            <label class="desLblA" for="wlanPwd">{%label.wirelessPwd%}</label>
+            <li class="textConA textCon"><input id="wlanPwd" class="textA text hoverBd imeModeN" maxLength="63" /><i class="tip"></i></li>
+            <li id="pwdDepNote2G" class="note">
+                <i id="pwdDepI" class="warn"></i>
+                <div class="noteCon noteConRouteSet">
+                    <p class="pwdDepC twoLine">{%label.chgPwdDep%}{%label.colon%}<label id="pwdDep2G">{%label.weak%}</label></p>
+                    <div class="pwdDepL"><label id="chgPwdDep2G"></label></div>
+                </div>
+            </li>
+		</ul>
+		<div id="auth2gDiv" class="disNone">
+			<ul class="gridLine gridLineA">
+				<label class="desLblA" for="auth">{%label.wirelessAuth%}</label>
+				<li class="textConA textCon">
+				<span id="auth" class="select">
+					<span class="value hsValueA"></span>
+					<i class="arrow"></i>
+				</span>
+                </li>
+			</ul>
+			<ul class="gridLine gridLineA gridLineTips" id="authTips2G">
+				<span>
+					<div class="warnCon">
+						<img src="../web-static/images/routerBg.png" />
+					</div>
+					{%label.authCompatibilityTips%}
+				</span>
+			</ul>
+        </div>
+        <div id="ciper2gDiv" class="disNone">
+            <ul class="gridLine gridLineA">
+                <label class="desLblA" for="cipher">{%label.wirelessCipher%}</label>
+                <li class="textConA textCon">
+				<span id="cipher" class="select">
+					<span class="value hsValueA"></span>
+					<i class="arrow"></i>
+				</span>
+                </li>
+            </ul>
+        </div>
+        <ul class="gridLine gridLineA">
+            <label class="desLblA" for="wirelessChannel">{%label.wirelessChannel%}</label>
+            <li class="textConA textCon">
+				<span id="channel" class="select">
+					<span class="value hsValueA"></span>
+					<i class="arrow"></i>
+				</span>
+            </li>
+        </ul>
+        <ul class="gridLine gridLineA">
+            <label class="desLblA" for="wirelessMode">{%label.wirelessMode%}</label>
+            <li class="textConA textCon">
+				<span id="wlanMode" class="select">
+					<span class="value hsValueA"></span>
+					<i class="arrow"></i>
+				</span>
+            </li>
+        </ul>
+		<ul class="gridLine gridLineA gridLineTips" id="wlanModeAxTips2G">
+			<span>
+				<div class="warnCon">
+					<img src="../web-static/images/routerBg.png" />
+				</div>
+				<a class="warn"></a>
+			</span>
+		</ul>
+        <ul class="gridLine gridLineA">
+            <label class="desLblA" for="wirelessWide">{%label.wirelessWidth%}</label>
+            <li class="textConA textCon">
+				<span id="wlanWidth" class="select">
+					<span class="value hsValueA"></span>
+					<i class="arrow"></i>
+				</span>
+            </li>
+        </ul>
+        <div id="TWTSel">
+		  <ul class="gridLine gridLineA gridLineB2">
+			  <label class="desLblA">{%label.wirelessTWT%}</label>
+			  <input id="TWTSwitchOn" name="TWTSwitch" class="switchRadio" type="radio">
+			  <label class="noteLbl" for="TWTSwitchOn">{%label.openStr%}</label>
+		  	  <input id="TWTSwitchOff" name="TWTSwitch" class="switchRadio switchRadioR" type="radio">
+			  <label class="noteLbl" for="TWTSwitchOff">{%label.closeStr%}</label>
+		  </ul>
+		  <div id="TWTCompatibilityTip2g" class="display">
+			  <li id="TWTCompatibilityNote2g" class="note">
+			  	<i id="compatibilityLogo2g" class="warn"></i>
+			  	<span id="compatibilityText2g" class="warnText">{%label.TWTCompatibilityTip%}</span>
+		  	  </li>
+	  	  </div>
+	    </div>
+		<ul class="gridLine gridLineA gridLineB2" id="MUMimoSel">
+			<label class="desLblA">{%label.wirelessMUMimo%}</label>
+			<input id="MUMimoSwitchOn" name="MUMimoSwitch" class="switchRadio" type="radio">
+			<label class="noteLbl" for="MUMimoSwitchOn">{%label.openStr%}</label>
+			<input id="MUMimoSwitchOff" name="MUMimoSwitch" class="switchRadio switchRadioR" type="radio">
+			<label class="noteLbl" for="MUMimoSwitchOff">{%label.closeStr%}</label>
+		</ul>
+		<ul class="gridLine gridLineA gridLineB2" id="OFDMASel">
+			<label class="desLblA">{%label.wirelessOFDMA%}</label>
+			<input id="OFDMASwitchOn" name="OFDMASwitch" class="switchRadio" type="radio">
+			<label class="noteLbl" for="OFDMASwitchOn">{%label.openStr%}</label>
+			<input id="OFDMASwitchOff" name="OFDMASwitch" class="switchRadio switchRadioR" type="radio">
+			<label class="noteLbl" for="OFDMASwitchOff">{%label.closeStr%}</label>
+		</ul>
+        <div class="blockFuncA">
+            <input id="save" type="button" value="{%btn.save%}" class="btnA subBtn" />
+        </div>
+    </div>
+    <div class="title">
+        <label class="title">{%label.wifiSet5G%}</label>
+        <i class="helpBtn" id="wlanHelp5G"></i>
+    </div>
+    <div class="block">
+        <ul class="gridLine gridLineA">
+            <label class="desLblA">{%label.wlanEnabled%}</label>
+            <input id="wifiSwitchOn5g" name="wifiSwitch5g" class="switchRadio" type="radio" /><label class="noteLbl" for="wifiSwitchOn5g">{%label.openStr%}</label>
+            <input id="wifiSwitchOff5g" name="wifiSwitch5g" class="switchRadio switchRadioR" type="radio" /><label class="noteLbl" for="wifiSwitchOff5g">{%label.closeStr%}</label>
+        </ul>
+        <ul class="gridLine gridLineA gridLineA2">
+            <label class="desLblA" for="ssid5g">{%label.wirelessName%}</label>
+            <li class="textConA textCon"><input id="ssid5g" class="textA text hoverBd" maxLength="32" /><i class="tip"></i></li>
+            <input id="ssidBrd5g" class="checkbox wlanBroadCase" type="checkbox" />
+            <label class="noteLbl" for="ssidBrd5g">{%label.wirelessSsidBrd%}</label>
+        </ul>
+        <ul id="pwdLine5g" class="gridLine gridLineA">
+            <label class="desLblA" for="wlanPwd5g">{%label.wirelessPwd%}</label>
+            <li class="textConA textCon"><input id="wlanPwd5g" class="textA text hoverBd imeModeN" maxLength="63" /><i class="tip"></i></li>
+            <li id="pwdDepNote5G" class="note">
+                <i id="pwdDepI5G" class="warn"></i>
+                <div class="noteCon noteConRouteSet">
+                    <p class="pwdDepC twoLine">{%label.chgPwdDep%}{%label.colon%}<label id="pwdDep5G">{%label.weak%}</label></p>
+                    <div class="pwdDepL"><label id="chgPwdDep5G"></label></div>
+                </div>
+            </li>
+		</ul>
+		<div id="auth5gDiv" class="disNone">
+			<ul class="gridLine gridLineA">
+				<label class="desLblA" for="auth5g">{%label.wirelessAuth%}</label>
+				<li class="textConA textCon">
+				<span id="auth5g" class="select">
+					<span class="value hsValueA"></span>
+					<i class="arrow"></i>
+				</span>
+                </li>
+			</ul>
+			<ul class="gridLine gridLineA gridLineTips" id="authTips5G">
+				<span>
+					<div class="warnCon">
+						<img src="../web-static/images/routerBg.png" />
+					</div>
+					{%label.authCompatibilityTips%}
+				</span>
+			</ul>
+        </div>
+        <div id="ciper5gDiv" class="disNone">
+            <ul class="gridLine gridLineA">
+                <label class="desLblA" for="cipher5g">{%label.wirelessCipher%}</label>
+                <li class="textConA textCon">
+				<span id="cipher5g" class="select">
+					<span class="value hsValueA"></span>
+					<i class="arrow"></i>
+				</span>
+                </li>
+            </ul>
+        </div>
+        <ul class="gridLine gridLineA">
+            <label class="desLblA">{%label.wirelessChannel%}</label>
+            <li class="textConA textCon">
+				<span id="channel5g" class="select">
+					<span class="value hsValueA"></span>
+					<i class="arrow"></i>
+				</span>
+            </li>
+		</ul>
+		<ul class="gridLine gridLineA gridLineTips" id="channel5gTips">
+			<span>
+				<div class="warnCon">
+					<img src="../web-static/images/routerBg.png" />
+				</div>
+				{%label.band2CompatibilityTips2%}
+			</span>
+		</ul>
+        <ul class="gridLine gridLineA">
+            <label class="desLblA">{%label.wirelessMode%}</label>
+            <li class="textConA textCon">
+				<span id="wlanMode5g" class="select">
+					<span class="value hsValueA"></span>
+					<i class="arrow"></i>
+				</span>
+            </li>
+        </ul>
+		<ul class="gridLine gridLineA gridLineTips" id="wlanModeAxTips5G">
+			<span>
+				<div class="warnCon">
+					<img src="../web-static/images/routerBg.png" />
+				</div>
+				<a class="warn"></a>
+			</span>
+		</ul>
+        <ul class="gridLine gridLineA">
+            <label class="desLblA">{%label.wirelessWidth%}</label>
+            <li class="textConA textCon">
+				<span id="wlanWidth5g" class="select">
+					<span class="value hsValueA"></span>
+					<i class="arrow"></i>
+				</span>
+            </li>
+        </ul>
+        <div id="TWTSel5g">
+		  <ul class="gridLine gridLineA gridLineB2">
+		  	<label class="desLblA">{%label.wirelessTWT%}</label>
+			  <input id="TWTSwitchOn5g" name="TWTSwitch5g" class="switchRadio" type="radio">
+			  <label class="noteLbl" for="TWTSwitchOn5g">{%label.openStr%}</label>
+			  <input id="TWTSwitchOff5g" name="TWTSwitch5g" class="switchRadio switchRadioR" type="radio">
+			  <label class="noteLbl" for="TWTSwitchOff5g">{%label.closeStr%}</label>
+		  </ul>
+		  <div id="TWTCompatibilityTip5g" class="display">
+			  <li id="TWTCompatibilityNote5g" class="note">
+				  <i id="compatibilityLogo5g" class="warn"></i>
+				  <span id="compatibilityText5g" class="warnText">{%label.TWTCompatibilityTip%}</span>
+			  </li>
+		  </div>
+		</div>
+		<ul class="gridLine gridLineA gridLineB2" id="MUMimoSel5g">
+			<label class="desLblA">{%label.wirelessMUMimo%}</label>
+			<input id="MUMimoSwitchOn5g" name="MUMimoSwitch5g" class="switchRadio" type="radio">
+			<label class="noteLbl" for="MUMimoSwitchOn5g">{%label.openStr%}</label>
+			<input id="MUMimoSwitchOff5g" name="MUMimoSwitch5g" class="switchRadio switchRadioR" type="radio">
+			<label class="noteLbl" for="MUMimoSwitchOff5g">{%label.closeStr%}</label>
+		</ul>
+		<ul class="gridLine gridLineA gridLineB2" id="OFDMASel5g">
+			<label class="desLblA">{%label.wirelessOFDMA%}</label>
+			<input id="OFDMASwitchOn5g" name="OFDMASwitch5g" class="switchRadio" type="radio">
+			<label class="noteLbl" for="OFDMASwitchOn5g">{%label.openStr%}</label>
+			<input id="OFDMASwitchOff5g" name="OFDMASwitch5g" class="switchRadio switchRadioR" type="radio">
+			<label class="noteLbl" for="OFDMASwitchOff5g">{%label.closeStr%}</label>
+		</ul>
+        <div class="blockFuncA">
+            <input id="save5g" type="button" value="{%btn.save%}" class="btnA subBtn" />
+        </div>
+    </div>
+	<!-- 下面用 mss 代表 multiSsidSet -->
+	<div id="mssDiv" class="disNone">
+		<div class="title">
+			<label class="title">{%label.multiSSIDSet%}</label>
+		</div>
+		<div class="block">
+			<ul class="gridLine gridLineA">
+				<label class="desLblA" for="mssIndex">SSID</label>
+				<li class="textConA textCon">
+				<span id="mssIndex" class="select">
+					<span class="value hsValueA"></span>
+					<i class="arrow"></i>
+				</span>
+				</li>
+			</ul>
+			<div id="mssNote" class="disNone" style="margin-bottom: 40px;">
+				<ul class="gridLine gridLineA gridLineTips">
+					<span style="width: 360px;"></span>
+				</ul>
+			</div>
+			<div id="mssArg">
+				<ul class="gridLine gridLineA">
+					<label class="desLblA">{%label.wlanEnabled%}</label>
+					<input id="mssOn" name="mssWifiSwitch" class="switchRadio" type="radio" /><label class="noteLbl" for="mssOn">{%label.openStr%}</label>
+					<input id="mssOff" name="mssWifiSwitch" class="switchRadio switchRadioR" type="radio" /><label class="noteLbl" for="mssOff">{%label.closeStr%}</label>
+				</ul>
+				<ul class="gridLine gridLineA">
+					<label class="desLblA" for="mssSsid">{%label.wirelessName%}</label>
+					<li class="textConA textCon"><input id="mssSsid" class="textA text hoverBd" maxLength="32"><i class="tip"></i></li>
+				</ul>
+				<ul class="gridLine gridLineA">
+					<label class="desLblA" for="wlanPwd5g">{%label.wirelessPwd%}</label>
+					<li class="textConA textCon"><input id="mssPwd" class="textA text hoverBd imeModeN" maxLength="63"><i class="tip"></i></li>
+					<li id="mssPwdDepNote" class="note">
+						<i id="mssPwdDepI" class="warn"></i>
+						<div class="noteCon noteConRouteSet">
+							<p class="pwdDepC twoLine">{%label.chgPwdDep%}{%label.colon%}<label id="mssPwdDep">{%label.weak%}</label></p>
+							<div class="pwdDepL"><label id="mssChgPwdDep"></label></div>
+						</div>
+					</li>
+				</ul>
+			</div>
+		</div>
+		<div id="mssSaveBlock" class="blockFuncA">
+			<input id="mssSave" type="button" value="{%btn.save%}" class="btnA subBtn" />
+		</div>
+	</div>
+    <div id="multiSSIDDiv" class="disNone">
+        <div class="title">
+            <label class="title">{%label.multiSSID%}</label>
+            <i class="helpBtn" helpstr="multiSSIDHelp"></i>
+        </div>
+        <div class="block">
+            <table id="SSIDTable" class="dataGrid"></table>
+        </div>
+    </div>
+    <div id="wpsDiv" class="disNone">
+        <div class="title" style="margin: 30px 0 0 0">
+            <label class="title">{%label.wpsSet%}</label>
+			<i class="helpBtn" helpstr="wpsHelp"></i>
+        </div>
+        <div class="block">
+            <ul class="gridLine gridLineA">
+                <label class="desLblA desLblWU">{%label.wpsRouterPinCode%}</label>
+                <input id="wpsRouterPinOn" name="wpsRouterPin" class="switchRadio" type="radio" /><label class="noteLbl" for="wpsRouterPinOn">{%label.openStr%}</label>
+                <input id="wpsRouterPinOff" name="wpsRouterPin" class="switchRadio switchRadioR" type="radio" /><label class="noteLbl" for="wpsRouterPinOff">{%label.closeStr%}</label>
+            </ul>
+            <ul style="display: block;" class="gridLine gridLineA" id="wpsRouterPinCodeUl">
+                <input id="genVendorPin" type="button" class="btnA subBtn" value="{%label.wpsGenPinCode%}" style="margin-left:205px; margin-right:20px">
+                <li  style="width:90px" class="textConA textCon">
+                    <input id="wpsRouterPinCode" style="width:90px" class="textA text hoverBd" maxlength="8">
+                    <i class="tip"></i>
+                </li>
+            </ul>
+            <div class="blockFuncA">
+                <input id="saveWpsRouterPin" type="button" value="{%btn.save%}" class="btnA subBtn" />
+            </div>
+            <ul class="gridLine gridLineA">
+                <label class="desLblA desLblWU">{%label.wpsMethod%}</label>
+                <input id="wpsMethodButton" name="wpsMethod" class="switchRadio" type="radio" /><label class="noteLbl" for="wpsMethodButton">{%label.wpsMethodButton%}</label>
+                <input id="wpsMethodPin" name="wpsMethod" class="switchRadio switchRadioR" type="radio" /><label class="noteLbl" for="wpsMethodPin">{%label.wpsMethodPin%}</label>
+            </ul>
+            <ul id="wpsMethodPinUl" class="gridLine gridLineA">
+                <label class="desLblA" for="wpsTerminalPinCode">{%label.wpsMethodPinNote%}</label>
+                <li class="textConA textCon">
+                    <input id="wpsTerminalPinCode" class="textA text hoverBd" maxLength="8" />
+                    <i class="tip"></i>
+                </li>
+            </ul>
+            <div class="blockFuncA">
+                <input id="wpsConnect" type="button" value="{%btn.connect%}" class="btnA subBtn" />
+            </div>
+        </div>
+    </div>
+</div><script type="text/javascript">function init(){function W(){var a=this,b={};gWifiSwitchSupport||gCustomWifiSwitchSupport?(b[H]={},b[H][KEY_NAME]=[ma],gGuest5GSupport&&b[H][KEY_NAME].push(na),$.query(b,function(b){ENONE==b[ERR_CODE]&&(y=1==b[H][ma][oa]?!0:gGuest5GSupport&&1==b[H][na][oa]?!0:!1);"saveBasic"==a.id?X():"save"==a.id?Y():"save5g"==a.id&&Z()})):"saveBasic"==this.id?X():"save"==this.id?Y():"save5g"==this.id&&Z()}function u(a){disableInput("wifiUniteOn",a);disableInput("wifiUniteOff",a);disableBtn("saveBasic",a);id("saveBasic").onclick=
+a?null:X}function I(a){disableInput("wifiSwitchOn",a);disableInput("wifiSwitchOff",a);disableInput("ssid",a);disableInput("wlanPwd",a);(gAuthSupport||gAuthSupport2g)&&id("auth").disable(a);(gCipherSupport||gCipherSupport2g)&&id("cipher").disable(a);id("channel").disable(a);id("wlanMode").disable(a);id("wlanWidth").disable(a);id("ssidBrd").disabled=a;disableInput("TWTSwitchOn",a);disableInput("TWTSwitchOff",a);disableInput("MUMimoSwitchOn",a);disableInput("MUMimoSwitchOff",a);disableInput("OFDMASwitchOn",
+a);disableInput("OFDMASwitchOff",a);if(!a){if(gCipherSupport||gCipherSupport2g)uciWireless.dynOptValue.mode.m_11n!=$("#wlanMode").val()&&uciWireless.dynOptValue.auth.psk2_sae3!=$("#auth").val()&&uciWireless.dynOptValue.auth.sae3!=$("#auth").val()||id("cipher").disable(!0);uciWireless.dynOptValue.mode.m_11bg!=$("#wlanMode").val()&&uciWireless.dynOptValue.mode.m_11b!=$("#wlanMode").val()&&uciWireless.dynOptValue.mode.m_11g!=$("#wlanMode").val()||id("wlanWidth").disable(!0)}disableBtn("save",a);id("save").onclick=
+a?null:Y}function J(a){disableInput("wifiSwitchOn5g",a);disableInput("wifiSwitchOff5g",a);disableInput("ssid5g",a);disableInput("wlanPwd5g",a);(gAuthSupport||gAuthSupport5g)&&id("auth5g").disable(a);(gCipherSupport||gCipherSupport5g)&&id("cipher5g").disable(a);id("channel5g").disable(a);id("wlanMode5g").disable(a);id("wlanWidth5g").disable(a);id("ssidBrd5g").disabled=a;disableInput("TWTSwitchOn5g",a);disableInput("TWTSwitchOff5g",a);disableInput("MUMimoSwitchOn5g",a);disableInput("MUMimoSwitchOff5g",
+a);disableInput("OFDMASwitchOn5g",a);disableInput("OFDMASwitchOff5g",a);if(!a){if(gCipherSupport||gCipherSupport2g)uciWireless.dynOptValue.auth.psk2_sae3!=$("#auth5g").val()&&uciWireless.dynOptValue.auth.sae3!=$("#auth5g").val()||id("cipher5g").disable(!0);165==parseInt(id("channel5g").value)&&id("wlanWidth5g").disable(!0)}disableBtn("save5g",a);id("save5g").onclick=a?null:Z}function v(a){disableInput("wpsRouterPinOn",a);disableInput("wpsRouterPinOff",a);disableBtn("genVendorPin",a);id("genVendorPin").onclick=
+a?null:pa;disableBtn("saveWpsRouterPin",a);id("saveWpsRouterPin").onclick=a?null:qa;disableInput("wpsMethodButton",a);disableInput("wpsMethodPin",a);disableInput("wpsTerminalPinCode",a);disableBtn("wpsConnect",a);id("wpsConnect").onclick=a?null:ra}function sa(a){for(var b=[],c=a.length,d=0;d<c;d++)b[d]="auto"==a[d]?{str:label.wirelessAuto,value:"0"}:{str:a[d],value:a[d]};return b}function ta(a){var b=[];if(void 0==a)b=Ta;else for(var c=0;c<a.length;++c){var d=a[c];b[c]={str:Ua[d],value:d}}return b}
+function k(a,b){var c="";switch(a){case ENONE:return!1;case EINVSSIDLEN:c=errStr.wlanSsidLenErr;break;case EINVSSIDBLANK:c=errStr.wlanSsidBlank;break;case ESSIDCONFLICT:c=errStr.wlanSsidConflict;break;case EINVPSKLEN:c=errStr.wlanPwdLenValid;break;case EWLANPWDBLANK:c=aa||ba?errStr.wlan11bePwdNull:errStr.wlanPwdNull;break;case EINVSSIDEMPTY:c=errStr.wlanSsidErr;break;case EINVWLANPWD:c=errStr.wlanPwdInvalid;break;case ESYSBUSY:c=errStr.invRequestFailTrylater;break;case EINVCHNAMODEBAND:c=gSysModeSupport?
+errStr.wlanInvOptionsWithWDSOn1:errStr.wlanInvOptionsWithWDSOn;break;case EINVWPSPINFORMAT:c=errStr.inputPinCodeFormatErr;break;case EINVWPSPINEMPTY:c=errStr.emptyPinCodeErr;break;default:c=errStr.invRequestFail}showAlert(c,b);return!0}function ua(a){var b=parseInt(id("wlanMode5g").value),c=!1;if(gWlanHost5gSupport160MBandWidth){if(149<=a&&149>K||149>a&&149<=K)c=!0;c&&b!=uciWireless.dynOptValue.mode.m_11an&&(b=parseInt(g.value),149<=a?g.resetOptions(va,uciWireless.dynOptValue.bandwidth.bw80):g.resetOptions(wa,
+uciWireless.dynOptValue.bandwidth.auto),0==b&&149<=a?g.changeSel(uciWireless.dynOptValue.bandwidth.bw80):g.changeSel(b))}165==parseInt(a)?(g.changeSel(uciWireless.dynOptValue.bandwidth.bw20),g.disable(!0)):g.disable(!1);gMeshSupport&&52<=a&&64>=a?id("channel5gTips").style.display="block":id("channel5gTips").style.display="none";K=a}function xa(a){uciWireless.dynOptValue.mode.m_11b==a||uciWireless.dynOptValue.mode.m_11g==a||uciWireless.dynOptValue.mode.m_11bg==a?(w.changeSel(uciWireless.dynOptValue.bandwidth.bw20),
+w.disable(!0)):(w.changeSel(uciWireless.dynOptValue.bandwidth.auto),w.disable(!1));if(gCipherSupport||gCipherSupport2g)!gAuthSupport&&!gAuthSupport2g||uciWireless.dynOptValue.auth.psk2_sae3!=$("#auth").val()&&uciWireless.dynOptValue.auth.sae3!=$("#auth").val()?uciWireless.dynOptValue.mode.m_11n==a?(id("cipher").changeSel(uciWireless.dynOptValue.cipher.aes),id("cipher").disable(!0)):(id("cipher").changeSel(l[uciWireless.dynOptName.cipher]),id("cipher").disable(!1)):(id("cipher").changeSel(uciWireless.dynOptValue.cipher.aes),
+id("cipher").disable(!0));g11AxSupport.wlan2g&&($("#wlanModeAxTips2G .warn").html(uciWireless.dynOptValue.mode.m_11be==a?label.wifi802BeSelectedTips:label.wifi802AxSelectedTips),$("#wlanModeAxTips2G").css("display",uciWireless.dynOptValue.mode.m_11bgn_ax==a||uciWireless.dynOptValue.mode.m_11be==a?"block":"none"),$("#TWTSel").css("display",!z||uciWireless.dynOptValue.mode.m_11bgn_ax!=a&&uciWireless.dynOptValue.mode.m_11be!=a?"none":"block"),$("#MUMimoSel").css("display",!A||uciWireless.dynOptValue.mode.m_11bgn_ax!=
+a&&uciWireless.dynOptValue.mode.m_11be!=a?"none":"block"),$("#OFDMASel").css("display",!B||uciWireless.dynOptValue.mode.m_11bgn_ax!=a&&uciWireless.dynOptValue.mode.m_11be!=a?"none":"block"))}function ya(a){var b;uciWireless.dynOptValue.mode.m_11an==a?(g.resetOptions(ca,uciWireless.dynOptValue.bandwidth.auto),$("#MUMimoSel5g").css("display","none")):(da?g.resetOptions(za,uciWireless.dynOptValue.bandwidth.auto):gWlanHost5gSupport160MBandWidth?g.resetOptions(wa,uciWireless.dynOptValue.bandwidth.auto):
+g.resetOptions(Va,uciWireless.dynOptValue.bandwidth.auto),$("#MUMimoSel5g").css("display",C?"block":"none"));b=parseInt(id("channel5g").value);void 0==id("channel5g").value&&(b=parseInt(K));gWlanHost5gSupport160MBandWidth&&uciWireless.dynOptValue.mode.m_11an!=a&&149<=b&&g.resetOptions(va,uciWireless.dynOptValue.bandwidth.bw80);165==b?(g.changeSel(uciWireless.dynOptValue.bandwidth.bw20),g.disable(!0)):(gWlanHost5gSupport160MBandWidth?(b=uciWireless.dynOptValue.mode.m_11an!=a&&149<=b?uciWireless.dynOptValue.bandwidth.bw80:
+uciWireless.dynOptValue.bandwidth.auto,g.changeSel(b)):g.changeSel(uciWireless.dynOptValue.bandwidth.auto),g.disable(!1));g11AxSupport.wlan5g&&($("#wlanModeAxTips5G .warn").html(uciWireless.dynOptValue.mode.m_11be_5g==a?label.wifi802BeSelectedTips:label.wifi802AxSelectedTips),$("#wlanModeAxTips5G").css("display",uciWireless.dynOptValue.mode.m_11ac_ax==a||uciWireless.dynOptValue.mode.m_11be_5g==a?"block":"none"),$("#OFDMASel5g").css("display",D&&uciWireless.dynOptValue.mode.m_11ac_ax==a||uciWireless.dynOptValue.mode.m_11be_5g==
+a?"block":"none"),$("#TWTSel5g").css("display",E&&uciWireless.dynOptValue.mode.m_11ac_ax==a||uciWireless.dynOptValue.mode.m_11be_5g==a?"block":"none"))}function Wa(a){a==uciWireless.dynOptValue.auth.psk2_sae3?id("authTips2G").style.display="block":id("authTips2G").style.display="none";if(gCipherSupport||gCipherSupport2g)uciWireless.dynOptValue.auth.psk2_sae3==a||uciWireless.dynOptValue.auth.sae3==a||uciWireless.dynOptValue.mode.m_11n==$("#wlanMode").val()?(id("cipher").changeSel(uciWireless.dynOptValue.cipher.aes),
+id("cipher").disable(!0)):(id("cipher").changeSel(l[uciWireless.dynOptName.cipher]),id("cipher").disable(!1))}function Xa(a){a==uciWireless.dynOptValue.auth.psk2_sae3?id("authTips5G").style.display="block":id("authTips5G").style.display="none";if(gCipherSupport||gCipherSupport5g)uciWireless.dynOptValue.auth.psk2_sae3==a||uciWireless.dynOptValue.auth.sae3==a?(id("cipher5g").changeSel(uciWireless.dynOptValue.cipher.aes),id("cipher5g").disable(!0)):(id("cipher5g").changeSel(m[uciWireless.dynOptName.cipher]),
+id("cipher5g").disable(!1))}function Aa(a,b,c){var d=[uciWireless.dynOptName.enable,uciWireless.dynOptName.ssid,uciWireless.dynOptName.key,uciWireless.dynOptName.ssidbrd,uciWireless.dynOptName.encryption,uciWireless.dynOptName.channel,uciWireless.dynOptName.mode,uciWireless.dynOptName.bandwidth];(gAuthSupport||gAuthSupport2g||gAuthSupport5g)&&d.push(uciWireless.dynOptName.auth);(gCipherSupport||gCipherSupport2g||gCipherSupport5g)&&d.push(uciWireless.dynOptName.cipher);var e=$("#wlanMode").val(),f=
+$("#wlanMode5g").val();("2g"==c&&z&&(uciWireless.dynOptValue.mode.m_11bgn_ax==e||uciWireless.dynOptValue.mode.m_11be==e)||"5g"==c&&E&&(uciWireless.dynOptValue.mode.m_11ac_ax==f||uciWireless.dynOptValue.mode.m_11be_5g==f))&&d.push(uciWireless.dynOptName.twt);("2g"==c&&B&&(uciWireless.dynOptValue.mode.m_11bgn_ax==e||uciWireless.dynOptValue.mode.m_11be==e)||"5g"==c&&D&&(uciWireless.dynOptValue.mode.m_11ac_ax==f||uciWireless.dynOptValue.mode.m_11be_5g==f))&&d.push(uciWireless.dynOptName.ofdma);("2g"==
+c&&A&&(uciWireless.dynOptValue.mode.m_11bgn_ax==e||uciWireless.dynOptValue.mode.m_11be==e)||"5g"==c&&C&&(uciWireless.dynOptValue.mode.m_11ac_ax==f||uciWireless.dynOptValue.mode.m_11ac==f||uciWireless.dynOptValue.mode.m_11be_5g==f))&&d.push(uciWireless.dynOptName.muMIMO);for(var h in d)if(void 0!=b[d[h]]&&a[d[h]]!=b[d[h]])return!0;return!1}function Ya(a,b){var c=[uciWireless.dynOptName.enable];gWifiSwitchSplit&&(c.push(uciWireless.dynOptName.enable_2g),c.push(uciWireless.dynOptName.enable_5g));for(var d in c)if(void 0!=
+b[c[d]]&&a[c[d]]!=b[c[d]])return!0;return!1}function Za(a){$.query({wireless:{name:ea}},function(b){ENONE!=b[ERR_CODE]&&(b[uciWireless.fileName][ea]={enable:"0"});a(b[uciWireless.fileName][ea])})}function $a(a){$.query({wireless:{name:fa}},function(b){ENONE!=b[ERR_CODE]&&(b[uciWireless.fileName][fa]={enable:"0"});a(b[uciWireless.fileName][fa])})}function ab(){var a={};a[uciWireless.dynOptName.enable]=!0==id("wifiSwitchOn").checked?1:0;a[uciWireless.dynOptName.ssid]=$("#ssid").val();a[uciWireless.dynOptName.key]=
+$("#wlanPwd").val();if(gAuthSupport||gAuthSupport2g)a[uciWireless.dynOptName.auth]=$("#auth").val();if(gCipherSupport||gCipherSupport2g)a[uciWireless.dynOptName.cipher]=$("#cipher").val();id("ssidBrd").checked?a[uciWireless.dynOptName.ssidbrd]=uciWireless.dynOptValue.ssidbrd.on:a[uciWireless.dynOptName.ssidbrd]=uciWireless.dynOptValue.ssidbrd.off;""==$("#wlanPwd").val()?a[uciWireless.dynOptName.encryption]=0:a[uciWireless.dynOptName.encryption]=1;a[uciWireless.dynOptName.channel]=parseInt($("#channel").val());
+a[uciWireless.dynOptName.mode]=parseInt($("#wlanMode").val());a[uciWireless.dynOptName.bandwidth]=parseInt($("#wlanWidth").val());var b=$("#wlanMode").val();!z||uciWireless.dynOptValue.mode.m_11bgn_ax!=b&&uciWireless.dynOptValue.mode.m_11be!=b||(a[uciWireless.dynOptName.twt]=!0==$("#TWTSwitchOn")[0].checked?1:0);!B||uciWireless.dynOptValue.mode.m_11bgn_ax!=b&&uciWireless.dynOptValue.mode.m_11be!=b||(a[uciWireless.dynOptName.ofdma]=!0==$("#OFDMASwitchOn")[0].checked?1:0);!A||uciWireless.dynOptValue.mode.m_11bgn_ax!=
+b&&uciWireless.dynOptValue.mode.m_11be!=b||(a[uciWireless.dynOptName.muMIMO]=!0==$("#MUMimoSwitchOn")[0].checked?1:0);return a}function bb(){var a={};a[uciWireless.dynOptName.enable]=!0==id("wifiSwitchOn5g").checked?1:0;a[uciWireless.dynOptName.ssid]=$("#ssid5g").val();a[uciWireless.dynOptName.key]=$("#wlanPwd5g").val();if(gAuthSupport||gAuthSupport5g)a[uciWireless.dynOptName.auth]=$("#auth5g").val();if(gCipherSupport||gCipherSupport5g)a[uciWireless.dynOptName.cipher]=$("#cipher5g").val();id("ssidBrd5g").checked?
+a[uciWireless.dynOptName.ssidbrd]=uciWireless.dynOptValue.ssidbrd.on:a[uciWireless.dynOptName.ssidbrd]=uciWireless.dynOptValue.ssidbrd.off;""==$("#wlanPwd5g").val()?a[uciWireless.dynOptName.encryption]=0:a[uciWireless.dynOptName.encryption]=1;a[uciWireless.dynOptName.channel]=parseInt($("#channel5g").val());a[uciWireless.dynOptName.mode]=parseInt($("#wlanMode5g").val());a[uciWireless.dynOptName.bandwidth]=parseInt($("#wlanWidth5g").val());var b=$("#wlanMode5g").val();!E||uciWireless.dynOptValue.mode.m_11ac_ax!=
+b&&uciWireless.dynOptValue.mode.m_11be_5g!=b||(a[uciWireless.dynOptName.twt]=!0==$("#TWTSwitchOn5g")[0].checked?1:0);!D||uciWireless.dynOptValue.mode.m_11ac_ax!=b&&uciWireless.dynOptValue.mode.m_11be_5g!=b||(a[uciWireless.dynOptName.ofdma]=!0==$("#OFDMASwitchOn5g")[0].checked?1:0);!C||uciWireless.dynOptValue.mode.m_11ac_ax!=b&&uciWireless.dynOptValue.mode.m_11ac!=b&&uciWireless.dynOptValue.mode.m_11be_5g!=b||(a[uciWireless.dynOptName.muMIMO]=!0==$("#MUMimoSwitchOn5g")[0].checked?1:0);return a}function cb(){var a=
+{};gWifiSwitchSplit?(id("wifiSwitchOnAll2g").checked?(a[uciWireless.dynOptName.enable_2g]="on",a[uciWireless.dynOptName.enable]="on"):a[uciWireless.dynOptName.enable_2g]="off",id("wifiSwitchOnAll5g").checked?(a[uciWireless.dynOptName.enable_5g]="on",a[uciWireless.dynOptName.enable]="on"):a[uciWireless.dynOptName.enable_5g]="off"):id("wifiSwitchOnAll").checked?a[uciWireless.dynOptName.enable]="on":a[uciWireless.dynOptName.enable]="off";return a}function x(a,b){var c={};c[b]=a;gSupportBS&&(c[uciFunction.optName.wlanBS]=
+{},c[uciFunction.optName.wlanBS][uciWireless.optName.bsEnable]=id("wifiUniteOn").checked?ENABLE:DISABLE);b==uciWireless.dynData.host_2g?(setLoadingId("save"),disableBtn("save5g",!0)):(setLoadingId("save5g"),disableBtn("save",!0));disableBtn("saveBasic",!0);hsLoading(!0);$.modify({method:"set",wireless:c},function(a){var b=0;ENONE==a[ERR_CODE]?(a.dfs_wait_time&&0!=a.dfs_wait_time?showDFSPopUpWindow(function(){p(q)},parseInt(a.dfs_wait_time)):p(q),b=APPLY_WIRELESS_SECONDS):k(a[ERR_CODE]);$.setTimeout(function(){hsLoading(!1);
+disableBtn("saveBasic",!1);disableBtn("save",!1);disableBtn("save5g",!1)},b)})}function Ba(a,b){var c={},d="";if(gWifiSwitchSupport&&gWifiSwitchUseWireless)d="wireless";else if(gCustomWifiSwitchSupport||gWifiSwitchSupport&&!gWifiSwitchUseWireless)d="custom_wireless";c[d]={};c[d][b]=a;setLoadingId("saveAll");disableBtn("saveBasic",!0);disableBtn("save",!0);disableBtn("save5g",!0);hsLoading(!0);$.modify(c,function(a){var b=0;ENONE==a[ERR_CODE]?(a.dfs_wait_time&&0!=a.dfs_wait_time?showDFSPopUpWindow(function(){p(q)},
+parseInt(a.dfs_wait_time)):p(q),b=APPLY_WIRELESS_SECONDS):k(a[ERR_CODE]);if(gWifiSwitchSplit){a=id("wifiSwitchOnAll2g").checked;var c=id("wifiSwitchOnAll5g").checked;I(!a);J(!c);a||c?(gSupportBS&&u(!1),gPinWpsSupport&&v(!1)):(gSupportBS&&u(!0),gPinWpsSupport&&v(!0))}else id("wifiSwitchOnAll").checked?(I(!1),J(!1),id("wifiSwitchOffTip").style.display="none",gSupportBS&&u(!1),gPinWpsSupport&&v(!1)):(I(!0),J(!0),id("wifiSwitchOffTip").style.display="block",gSupportBS&&u(!0),gPinWpsSupport&&v(!0));$.setTimeout(function(){hsLoading(!1);
+disableBtn("saveBasic",!1);disableBtn("save",!1);disableBtn("save5g",!1)},b)})}function P(a){a==F?!0==$("#TWTSwitchOn")[0].checked?(id("TWTCompatibilityTip2g").style.display="block",id("TWTCompatibilityNote2g").style.visibility="visible"):(id("TWTCompatibilityTip2g").style.display="none",id("TWTCompatibilityNote2g").style.visibility="hidden"):a==G&&(!0==$("#TWTSwitchOn5g")[0].checked?(id("TWTCompatibilityTip5g").style.display="block",id("TWTCompatibilityNote5g").style.visibility="visible"):(id("TWTCompatibilityTip5g").style.display=
+"none",id("TWTCompatibilityNote5g").style.visibility="hidden"))}function ga(a){var b=24,c="",d;a==F?d=replaceUnicodeBlank(L):a==G?d=replaceUnicodeBlank(M):a==ha&&(d=replaceUnicodeBlank(db));var e=d.length,f="visible",h="warn";if(0<=e&&8>e)f="hidden";else if(/^\d+$/.test(d)||/^[\x21-\x2f\x3a-\x40\x5b-\x60\x7b-\x7e\s]+$/.test(d)||/^[a-zA-Z]+$/.test(d))12>=e?c=label.weak:(c=label.media,b*=2);else{var c=d,Ca=d=!1,r=!1;d=/\d/g.test(c);Ca=/[a-zA-Z]/g.test(c);r=/[\x21-\x2f\x3a-\x40\x5b-\x60\x7b-\x7e\s]/g.test(c);
+!0==(d&&r&&Ca)?(c=label.strong,h="correct",b*=3):12>=e?(c=label.media,b*=2):(c=label.strong,h="correct",b*=3)}a==F?(id("pwdDepNote2G").style.visibility=f,id("pwdDep2G").innerHTML=c,id("chgPwdDep2G").style.width=b+"px",id("pwdDepI").className=h):a==G?(id("pwdDepNote5G").style.visibility=f,id("pwdDep5G").innerHTML=c,id("chgPwdDep5G").style.width=b+"px",id("pwdDepI5G").className=h):a==ha&&(id("mssPwdDepNote").style.visibility=f,id("mssPwdDep").innerHTML=c,id("mssChgPwdDep").style.width=b+"px",id("mssPwdDepI").className=
+h)}function Y(){var a=id("ssid");if(!k(checkSsid(a.value),a)){var b=replaceUnicodeBlank(L);if(!k(checkWlanPwd(b),L))if(aa=uciWireless.dynOptValue.mode.m_11be==Da.value?!0:!1,0===b.length&&aa)k(EWLANPWDBLANK,L);else{var c=ab(),d=c[uciWireless.dynOptName.enable];Aa(l,c,"2g")&&(b=function(){Za(function(a){var b;b=l[uciWireless.dynOptName.bandwidth]!=parseInt($("#wlanWidth").val())||l[uciWireless.dynOptName.mode]!=parseInt($("#wlanMode").val())||l[uciWireless.dynOptName.channel]!=parseInt($("#channel").val())?
+!0:!1;b&&uciWireless.dynOptValue.enable.on==a[uciWireless.dynOptName.enable]?(showAlert(gSysModeSupport?errStr.wlanInvOptionsWithWDSOn1:errStr.wlanInvOptionsWithWDSOn),eb.resetOptions(ia,l[uciWireless.dynOptName.channel]),w.resetOptions(Ea,l[uciWireless.dynOptName.bandwidth]),Da.resetOptions(Q,l[uciWireless.dynOptName.mode]),w.disable(!1)):0==d&&l[uciWireless.dynOptName.enable]!=d&&uciWireless.dynOptValue.enable.on==a[uciWireless.dynOptName.enable]?showConfirm(gSysModeSupport?label.wirelessSwitchTipForWDS1:
+label.wirelessSwitchTipForWDS,function(a){!0==a?R(c,uciWireless.dynData.host_2g):id("wifiSwitchOn").checked=!0}):R(c,uciWireless.dynData.host_2g)})},gWirelessIptvSupport?checkSsidConflictWithIptv(a,b,k):b())}}}function Z(){function a(){$a(function(a){var b;b=m[uciWireless.dynOptName.bandwidth]!=parseInt($("#wlanWidth5g").val())||m[uciWireless.dynOptName.mode]!=parseInt($("#wlanMode5g").val())||m[uciWireless.dynOptName.channel]!=parseInt($("#channel5g").val())?!0:!1;b&&uciWireless.dynOptValue.enable.on==
+a[uciWireless.dynOptName.enable]?(showAlert(gSysModeSupport?errStr.wlanInvOptionsWithWDSOn1:errStr.wlanInvOptionsWithWDSOn),fb.resetOptions(ja,m[uciWireless.dynOptName.channel]),g.resetOptions(ca,m[uciWireless.dynOptName.bandwidth]),ka.resetOptions(S),g.disable(!1),ka.changeSel(m[uciWireless.dynOptName.mode])):0==e&&m[uciWireless.dynOptName.enable]!=e&&uciWireless.dynOptValue.enable.on==a[uciWireless.dynOptName.enable]?showConfirm(gSysModeSupport?label.wirelessSwitchTipForWDS1:label.wirelessSwitchTipForWDS,
+function(a){!0==a?R(d,uciWireless.dynData.host_5g):id("wifiSwitchOn5g").checked=!0}):R(d,uciWireless.dynData.host_5g)})}var b=id("ssid5g");if(!k(checkSsid(b.value),b)){var c=replaceUnicodeBlank(M);if(!k(checkWlanPwd(c),M))if(ba=uciWireless.dynOptValue.mode.m_11be_5g==ka.value?!0:!1,0===c.length&&ba)k(EWLANPWDBLANK,M);else{var d=bb(),e=d[uciWireless.dynOptName.enable];Aa(m,d,"5g")&&(c=function(){gMeshSupport&&m.channel!=d.channel&&52<=d.channel&&64>=d.channel?showConfirm(label.band2CompatibilityTips1,
+function(b){b&&(uciWireless.dynOptValue.bandwidth.bw20==parseInt($("#wlanWidth5g").val())?showConfirm(label.bw20Tips,function(b){!0==b&&a()}):a())}):uciWireless.dynOptValue.bandwidth.bw20==parseInt($("#wlanWidth5g").val())?showConfirm(label.bw20Tips,function(b){!0==b&&a()}):a()},gWirelessIptvSupport?checkSsidConflictWithIptv(b,c,k):c())}}}function Fa(a,b){0==a[uciWireless.dynOptName.enable]?$.query({hosts_info:{table:"host_info"}},function(c){c=formatTableData(c.hosts_info.host_info);for(var d=c.length,
+e=!0,f=0;f<d;f++){var h=c[f];if(1==h.is_cur_host){1==h.type?b==uciWireless.dynData.host_2g&&"0"==h.wifi_mode?showConfirm(label.wirelessSwitchTip,function(b){!0==b?x(a,uciWireless.dynData.host_2g):id("wifiSwitchOn").checked=!0}):b==uciWireless.dynData.host_5g&&"1"==h.wifi_mode?showConfirm(label.wirelessSwitchTip,function(b){!0==b?x(a,uciWireless.dynData.host_5g):id("wifiSwitchOn5g").checked=!0}):x(a,b):x(a,b);e=!1;break}}e&&x(a,b)}):x(a,b)}function X(){function a(){var a={};a[uciWireless.fileName]=
+{};a[uciWireless.fileName][T]={};a[uciWireless.fileName][T][OPT_BS_ENBALE]=DISABLE;gSupportMlo&&(a[uciWireless.fileName][uciWireless.secName.wlanMlo]={},a[uciWireless.fileName][uciWireless.secName.wlanMlo][uciWireless.optName.mloEnable]=uciWireless.optValue.mloEnable.disable,id("mloSwitchOn").checked&&(a[uciWireless.fileName][uciWireless.secName.wlanMlo][uciWireless.optName.mloEnable]=uciWireless.optValue.mloEnable.enable));disableBtn("save",!0);disableBtn("save5g",!0);setLoadingId("saveBasic");hsLoading(!0);
+$.modify(a,function(a){var b=0;ENONE==a[ERR_CODE]?(a.dfs_wait_time&&0!=a.dfs_wait_time?showDFSPopUpWindow(function(){p(q)},parseInt(a.dfs_wait_time)):p(q),b=APPLY_WIRELESS_SECONDS):k(a[ERR_CODE]);$.setTimeout(function(){hsLoading(!1);disableBtn("save",!1);disableBtn("save5g",!1)},b)})}if(DISABLE!=oldBsInfo[OPT_BS_ENBALE]||gSupportMlo&&id("mloSwitchOn").checked!==U)!gWifiSwitchSupport&&!gCustomWifiSwitchSupport||y||0!=l.enable||0!=m.enable?a():showConfirm("由于2.4G网络、5G网络和访客网络已关闭，此时关闭多频合一，意味着关闭无线总开关，仅能通过网线连接进入路由器管理页。请确认是否仍要关闭？",
+function(b){!0==b&&a()})}function R(a,b){var c;(gWifiSwitchSupport||gCustomWifiSwitchSupport)&&0==a[uciWireless.dynOptName.enable]?(b==uciWireless.dynData.host_2g?!0==y&&0==m.enable?c="关闭该网络后，仅能通过网线连接进入路由器管理页。请确认是否仍要关闭？":!1==y&&0==m.enable&&(c=label.close2G4Passive):b==uciWireless.dynData.host_5g&&(!0==y&&0==l.enable?c="关闭该网络后，仅能通过网线连接进入路由器管理页。请确认是否仍要关闭？":!1==y&&0==l.enable&&(c=label.close5GPassive)),void 0!=c?showConfirm(c,function(c){!0==c?x(a,b):b==uciWireless.dynData.host_2g?id("wifiSwitchOn").checked=
+!0:b==uciWireless.dynData.host_5g&&(id("wifiSwitchOn5g").checked=!0)}):Fa(a,b)):Fa(a,b)}function pa(){var a={};a[uciCustomWireless.fileName]={};a[uciCustomWireless.fileName][uciCustomWireless.actionName.wpsGeneratePin]=null;$.action(a,function(a){ENONE==a[ERR_CODE]&&$("#wpsRouterPinCode").val(a[uciCustomWireless.fileName][uciCustomWireless.actionName.wpsGeneratePin][uciCustomWireless.optName.vendorPin])})}function qa(){var a=id("wpsRouterPinOn").checked?"on":"off",b=$("#wpsRouterPinCode").val();if(!id("wpsRouterPinOn").checked||
+!k(checkPin(b),id("genVendorPin")))if(a!=oldWpsConfig[uciCustomWireless.optName.pinEnable]||b!=oldWpsConfig[uciCustomWireless.optName.pinCode]){var c={};c[uciCustomWireless.fileName]={};c[uciCustomWireless.fileName][uciCustomWireless.secName.wpsConfig]={};c[uciCustomWireless.fileName][uciCustomWireless.secName.wpsConfig][uciCustomWireless.optName.pinEnable]=a;c[uciCustomWireless.fileName][uciCustomWireless.secName.wpsConfig][uciCustomWireless.optName.pinCode]=b;setLoadingId("saveWpsRouterPin");hsLoading(!0);
+$.modify(c,function(a){ENONE==a[ERR_CODE]?oldWpsConfig=c[uciCustomWireless.fileName][uciCustomWireless.secName.wpsConfig]:k(a[ERR_CODE],id("saveWpsRouterPin"));$.setTimeout(function(){hsLoading(!1)},1)})}}function ra(){var a={};a[uciCustomWireless.fileName]={};a[uciCustomWireless.fileName][uciCustomWireless.actionName.wpsLink]={};a[uciCustomWireless.fileName][uciCustomWireless.actionName.wpsLink][uciCustomWireless.optName.linkType]=id("wpsMethodButton").checked?uciCustomWireless.optValue.linkType.button:
+uciCustomWireless.optValue.linkType.pin;a[uciCustomWireless.fileName][uciCustomWireless.actionName.wpsLink][uciCustomWireless.optName.band]="all";if(id("wpsMethodPin").checked){var b=$("#wpsTerminalPinCode").val();if(k(checkPin(b),id("wpsTerminalPinCode")))return;a[uciCustomWireless.fileName][uciCustomWireless.actionName.wpsLink][uciCustomWireless.optName.terminalPinCode]=b}setLoadingId("wpsConnect");hsLoading(!0);$.action(a,function(a){hsLoading(!1);ENONE!=a[ERR_CODE]&&k(a[ERR_CODE],id("wpsConnect"))})}
+function gb(a){var b={};b[uciCustomWireless.fileName]={};b[uciCustomWireless.fileName][KEY_NAME]=uciCustomWireless.secName.wpsConfig;$.query(b,function(b){ENONE==b[ERR_CODE]&&(oldWpsConfig=b[uciCustomWireless.fileName][uciCustomWireless.secName.wpsConfig],a&&a(b))},!0)}function p(a){var b={};b[uciWireless.fileName]={};b[uciWireless.fileName][KEY_NAME]=[uciWireless.dynData.host_2g,uciWireless.dynData.host_5g];gSupportBS&&b[uciWireless.fileName][KEY_NAME].push(T);if(gWifiSwitchSupport&&gWifiSwitchUseWireless)b[uciWireless.fileName][KEY_NAME].push(uciWireless.dynData.wifi_switch);
+else if(gCustomWifiSwitchSupport||gWifiSwitchSupport&&!gWifiSwitchUseWireless)b[uciCustomWireless.fileName]={},b[uciCustomWireless.fileName][KEY_NAME]=[uciCustomWireless.dynData.wifi_switch];gSupportMlo&&b[uciWireless.fileName][KEY_NAME].push(uciWireless.secName.wlanMlo);b[uciFunction.fileName]={};b[uciFunction.fileName][KEY_NAME]=[uciFunction.secName.newModuleSpec];$.query(b,function(b){if(gWifiSwitchSupport&&gWifiSwitchUseWireless)la=b[uciWireless.fileName][uciWireless.dynData.wifi_switch];else if(gCustomWifiSwitchSupport||
+gWifiSwitchSupport&&!gWifiSwitchUseWireless)la=b[uciCustomWireless.fileName][uciCustomWireless.dynData.wifi_switch];l=b[uciWireless.fileName][uciWireless.dynData.host_2g];m=b[uciWireless.fileName][uciWireless.dynData.host_5g];oldBsInfo=b[uciWireless.fileName][T]||{};gSupportMlo&&(Ga=b[uciWireless.fileName][uciWireless.secName.wlanMlo],U=Ga[uciWireless.optName.mloEnable]===uciWireless.optValue.mloEnable.enable);gMssSupport&&Ha();gMultiSSIDSupport&&hb(b);a&&a(b)},!0)}function s(a,b){id(a).style.display=
+b?"block":"none"}function ib(a){var b=a[uciCustomWireless.fileName][uciCustomWireless.secName.wpsConfig][uciCustomWireless.optName.pinEnable];a=a[uciCustomWireless.fileName][uciCustomWireless.secName.wpsConfig][uciCustomWireless.optName.pinCode];disableInput("wpsRouterPinCode",!0);id("wpsRouterPinOn").checked="on"==b?!0:!1;id("wpsRouterPinOff").checked="off"==b?!0:!1;id("wpsRouterPinOn").checked?s("wpsRouterPinCodeUl",!0):id("wpsRouterPinOff").checked&&s("wpsRouterPinCodeUl",!1);$("#wpsRouterPinCode").val(a);
+id("wpsMethodButton").checked=!0;id("wpsMethodButton").checked?s("wpsMethodPinUl",!1):id("wpsMethodPin").checked&&s("wpsMethodPinUl",!0)}function q(a){function b(a,b){for(var c=0;c<a.length;c++)if(a[c]===b)return!0;return!1}var c=a[uciFunction.fileName][uciFunction.secName.newModuleSpec],d=c[uciFunction.optName.wlanServiceAttr2g]||"0";z=b(d,"twt");B=b(d,"ofdma");A=1==parseInt(c.wireless2g_vhtmubfer||"0",10);var d=a[uciWireless.fileName][uciWireless.dynData.host_2g],e=parseInt(d[uciWireless.dynOptName.twt]),
+f=parseInt(d[uciWireless.dynOptName.ofdma]),h=parseInt(d[uciWireless.dynOptName.muMIMO]);id("TWTSwitchOn").checked=e;id("TWTSwitchOff").checked=!e;id("OFDMASwitchOn").checked=f;id("OFDMASwitchOff").checked=!f;id("MUMimoSwitchOn").checked=h;id("MUMimoSwitchOff").checked=!h;ia=sa(c[uciFunction.optName.channel2g]);e=parseInt(d[uciWireless.dynOptName.enable]);id("wifiSwitchOn").checked=e;id("wifiSwitchOff").checked=!e;$("#ssid").val(d[uciWireless.dynOptName.ssid]);$("#wlanPwd").val(d[uciWireless.dynOptName.key]);
+id("ssidBrd").checked=parseInt(d[uciWireless.dynOptName.ssidbrd])==uciWireless.dynOptValue.ssidbrd.on;selectInit("wlanWidth",Ea,d[uciWireless.dynOptName.bandwidth]);(gCipherSupport||gCipherSupport2g)&&selectInit("cipher",jb,d[uciWireless.dynOptName.cipher]);if(gAuthSupport||gAuthSupport2g)Ia=ta(c[uciFunction.optName.supportWlanAuthType2g]),e=$("#auth span.value"),e=parseInt(e.css("width")),selectInit("auth",Ia,d[uciWireless.dynOptName.auth],Wa,e),id("auth").changeSel(d[uciWireless.dynOptName.auth]);
+selectInit("wlanMode",Q,d[uciWireless.dynOptName.mode],xa);xa(d[uciWireless.dynOptName.mode]);w.changeSel(d[uciWireless.dynOptName.bandwidth]);selectInit("channel",ia,d[uciWireless.dynOptName.channel]);d=a[uciWireless.fileName][uciWireless.dynData.host_5g];e=parseInt(d[uciWireless.dynOptName.twt]);f=parseInt(d[uciWireless.dynOptName.ofdma]);h=parseInt(d[uciWireless.dynOptName.muMIMO]);id("TWTSwitchOn5g").checked=e;id("TWTSwitchOff5g").checked=!e;id("OFDMASwitchOn5g").checked=f;id("OFDMASwitchOff5g").checked=
+!f;id("MUMimoSwitchOn5g").checked=h;id("MUMimoSwitchOff5g").checked=!h;ja=sa(c[uciFunction.optName.channel5g]||kb);K=d[uciWireless.dynOptName.channel];e=parseInt(d[uciWireless.dynOptName.enable]);id("wifiSwitchOn5g").checked=e;id("wifiSwitchOff5g").checked=!e;$("#ssid5g").val(d[uciWireless.dynOptName.ssid]);$("#wlanPwd5g").val(d[uciWireless.dynOptName.key]);id("ssidBrd5g").checked=parseInt(d[uciWireless.dynOptName.ssidbrd])==uciWireless.dynOptValue.ssidbrd.on;e=c[uciFunction.optName.bandWidth5g]||
+[];for(f=0;f<e.length;f++)if(lb==decodeURIComponent(e[f])){da=!0;break}selectInit("wlanWidth5g",da?za:ca,d[uciWireless.dynOptName.bandwidth],void 0,20);(gCipherSupport||gCipherSupport5g)&&selectInit("cipher5g",mb,d[uciWireless.dynOptName.cipher]);if(gAuthSupport||gAuthSupport5g)Ja=ta(c[uciFunction.optName.supportWlanAuthType5g]),e=$("#auth5g span.value"),e=parseInt(e.css("width")),selectInit("auth5g",Ja,d[uciWireless.dynOptName.auth],Xa,e),id("auth5g").changeSel(d[uciWireless.dynOptName.auth]);e=
+c[uciFunction.optName.wlanServiceAttr5g]||"0";E=b(e,"twt");D=b(e,"ofdma");C=1==parseInt(c.wireless5g_vhtmubfer||"0",10);c=id("wlanHelp");e="wlanNetworkBasic wlanNetworkHelpAdvanced";z&&(e+=" wlanTWTHelp");A&&(e+=" wlanMUMIMOHelp");B&&(e+=" wlanOFDMAHelp");helpBind(c,e);c=id("wlanHelp5G");e="wlanNetworkBasic wlanNetworkHelpAdvanced";E&&(e+=" wlanTWTHelp");C&&(e+=" wlanMUMIMOHelp");D&&(e+=" wlanOFDMAHelp");helpBind(c,e);selectInit("wlanMode5g",S,d[uciWireless.dynOptName.mode],ya);ya(d[uciWireless.dynOptName.mode]);
+selectInit("channel5g",ja,d[uciWireless.dynOptName.channel],ua);ua(d[uciWireless.dynOptName.channel]);g.changeSel(d[uciWireless.dynOptName.bandwidth]);if(gWifiSwitchSupport||gCustomWifiSwitchSupport)gWifiSwitchUseWireless?(c=a[uciWireless.fileName][uciWireless.dynData.wifi_switch],e="on"==c[uciWireless.dynOptName.enable]):(c=a[uciCustomWireless.fileName][uciCustomWireless.dynData.wifi_switch],e="on"==c[uciCustomWireless.dynOptName.enable]),gWifiSwitchSplit?(a=e&&"on"==c[uciCustomWireless.dynOptName.enable_2g],
+c=e&&"on"==c[uciCustomWireless.dynOptName.enable_5g],id("wifiSwitchOnAll2g").checked=a,id("wifiSwitchOnAll5g").checked=c,id("wifiSwitchOffAll2g").checked=!a,id("wifiSwitchOffAll5g").checked=!c,I(!a),J(!c),a||c?(gSupportBS&&u(!1),gPinWpsSupport&&v(!1)):(gSupportBS&&u(!0),gPinWpsSupport&&v(!0))):(id("wifiSwitchOnAll").checked=e,id("wifiSwitchOffAll").checked=!e,id("wifiSwitchOffTip").style.display=e?"none":"block",id("wifiSwitchOffAll").checked&&(I(!0),J(!0),gSupportBS&&u(!0),gPinWpsSupport&&v(!0)));
+gSupportMlo&&($(".gridLineMLO").removeClass("disNone"),id("mloSwitchOn").checked=U,id("mloSwitchOff").checked=!U);(gCipherSupport||gCipherSupport2g)&&uciWireless.dynOptValue.mode.m_11n==d[uciWireless.dynOptName.mode]&&id("cipher").disable(!0);id("TWTCompatibilityTip2g").style.display=id("TWTSwitchOn").checked?"block":"none";id("TWTCompatibilityNote2g").style.visibility=id("TWTSwitchOn").checked?"visible":"hidden";id("TWTCompatibilityTip5g").style.display=id("TWTSwitchOn5g").checked?"block":"none";
+id("TWTCompatibilityNote5g").style.visibility=id("TWTSwitchOn5g").checked?"visible":"hidden";d=parseInt(id("wlanMode").value);a=parseInt(id("wlanMode5g").value);id("TWTSel").style.display=!z||uciWireless.dynOptValue.mode.m_11bgn_ax!=d&&uciWireless.dynOptValue.mode.m_11be!=d?"none":"block";id("MUMimoSel").style.display=!A||uciWireless.dynOptValue.mode.m_11bgn_ax!=d&&uciWireless.dynOptValue.mode.m_11be!=d?"none":"block";id("OFDMASel").style.display=!B||uciWireless.dynOptValue.mode.m_11bgn_ax!=d&&uciWireless.dynOptValue.mode.m_11be!=
+d?"none":"block";id("OFDMASel5g").style.display=!D||uciWireless.dynOptValue.mode.m_11ac_ax!=a&&uciWireless.dynOptValue.mode.m_11be_5g!=a?"none":"block";id("TWTSel5g").style.display=E&&uciWireless.dynOptValue.mode.m_11ac_ax==a||uciWireless.dynOptValue.mode.m_11be_5g==a?"block":"none";id("MUMimoSel5g").style.display=!C||uciWireless.dynOptValue.mode.m_11ac_ax!=a&&uciWireless.dynOptValue.mode.m_11ac!=a&&uciWireless.dynOptValue.mode.m_11be_5g!=a?"none":"block"}function nb(a){var b=[Ka,La,Ma,Na],c={};c[Oa]=
+"请在本页面上方2.4G无线设置部分设置2.4G主人网络。";c[Pa]="请在本页面上方5G无线设置部分设置5G主人网络。";c[Qa]="请在 < 应用管理 - 访客网络 - 2.4G访客网络 > 界面进行设置。";c[Ra]="请在 < 应用管理 - 访客网络 - 5G访客网络 > 界面进行设置。";-1<$.inArray(a,b)?(O=a,n[O].enable?$("#mssOn").prop("checked",!0):$("#mssOff").prop("checked",!0),$("#mssSsid").val(n[O].ssid),$("#mssPwd").val(n[O].key),$("#mssPwd").trigger("keyup"),$("#mssArg").show(),$("#mssSaveBlock").show(),$("#mssNote, #mssNote .gridLineTips").hide()):($("#mssNote span").html(c[a]),$("#mssNote, #mssNote .gridLineTips").show(),
+$("#mssArg").hide(),$("#mssSaveBlock").hide())}function ob(){var a=$("#mssIndex").val(),b=$("#mssSsid").val(),c=$("#mssPwd").val(),d=0<c.length?pb:qb,e=$("#mssOn").prop("checked"),f="",h="",g="encryption",r="1",N="0";switch(a){case Ka:f=uciMultiSsid.fileName;h=uciMultiSsid.secName.wlan_multi_ssid_2g_1;r="on";N="off";break;case La:f=uciMultiSsid.fileName;h=uciMultiSsid.secName.wlan_multi_ssid_2g_2;r="on";N="off";break;case Ma:f=uciMultiSsid.fileName;h=uciMultiSsid.secName.wlan_multi_ssid_5g_1;r="on";
+N="off";break;case Na:f=uciMultiSsid.fileName;h=uciMultiSsid.secName.wlan_multi_ssid_5g_2;r="on";N="off";break;case Oa:f=uciWireless.fileName;h=uciWireless.dynData.host_2g;break;case Pa:f=uciWireless.fileName;h=uciWireless.dynData.host_5g;break;case Qa:f=uciGuestNet.fileName;h=uciGuestNet.secName.wireless2G;g="encrypt";break;case Ra:f=uciGuestNet.fileName;h=uciGuestNet.secName.wireless5G;g="encrypt";break;default:f=uciWireless.fileName,h=uciWireless.dynData.host_2g}a={};a[f]={};a[f][h]={enable:e?
+r:N,ssid:b,key:c};a[f][h][g]=d;setLoadingId("mssSave");hsLoading(!0);$.modify(a,function(a){hsLoading(!1);a[ERR_CODE]==ENONE?p(q):k(a[ERR_CODE])})}function Ha(){var a={};a[uciMultiSsid.fileName]={};a[uciMultiSsid.fileName][KEY_NAME]=[uciMultiSsid.secName.wlan_multi_ssid_2g_1,uciMultiSsid.secName.wlan_multi_ssid_2g_2,uciMultiSsid.secName.wlan_multi_ssid_5g_1,uciMultiSsid.secName.wlan_multi_ssid_5g_2];a[uciWireless.fileName]={};a[uciWireless.fileName][KEY_NAME]=[uciWireless.dynData.host_2g,uciWireless.dynData.host_5g];
+a[uciGuestNet.fileName]={};a[uciGuestNet.fileName][KEY_NAME]=[uciGuestNet.secName.wireless2G,uciGuestNet.secName.wireless5G];$.query(a,function(a){if(a[ERR_CODE]==ENONE){a=[a.wireless.wlan_host_2g,a.custom_multi_ssid.wlan_multi_ssid_2g_1,a.guest_network.guest_2g,a.custom_multi_ssid.wlan_multi_ssid_2g_2,a.wireless.wlan_host_5g,a.custom_multi_ssid.wlan_multi_ssid_5g_1,a.guest_network.guest_5g,a.custom_multi_ssid.wlan_multi_ssid_5g_2];for(var c in a){var d=parseInt(a[c].encryption)||parseInt(a[c].encrypt);
+n[c].enable="1"==a[c].enable||"on"==a[c].enable;n[c].ssid=a[c].ssid;n[c].key=d?a[c].key:""}id("mssIndex").changeSel(O)}else k(a[ERR_CODE])})}function rb(){n=[{str:"SSID-1",value:0,enable:!0,ssid:"",key:""},{str:"SSID-2",value:1,enable:!0,ssid:"",key:""},{str:"SSID-3",value:2,enable:!0,ssid:"",key:""},{str:"SSID-4",value:3,enable:!0,ssid:"",key:""},{str:"SSID-5",value:4,enable:!0,ssid:"",key:""},{str:"SSID-6",value:5,enable:!0,ssid:"",key:""},{str:"SSID-7",value:6,enable:!0,ssid:"",key:""},{str:"SSID-8",
+value:7,enable:!0,ssid:"",key:""}];selectInit("mssIndex",n,n[0].value,nb);$("#mssSave").click(ob);$("#mssPwd").keyup(function(){ga(ha)});Ha()}function sb(a){var b=[{field:label.multiSSIDIndex,width:90},{field:label.wirelessName,width:160},{field:label.wirelessPwd,width:118},{field:label.multiSSIDBand,width:90},{field:label.multiSSIDStatus,width:90},{field:label.multiSSIDSetUp,width:90}],c=[{edit:!1,name:"multiSSIDIndex",type:"str"},{edit:!1,name:"wirelessName",type:"str"},{edit:!1,name:"wirelessPwd",
+type:"str"},{edit:!1,name:"multiSSIDBand",type:"str"},{edit:!1,name:"multiSSIDStatus",type:"str"},{edit:!1,name:"multiSSIDSetUp",type:"str",className:"setUp"}];gMssSupport&&(b.pop(),c.pop());Sa?(Sa=!1,V=new DataGrid,V.init({id:"SSIDTable",data:a,hasSelBox:!1,edit:!1,head:b,list:c})):(V.setDataSource(a),V.refresh());var d=$(".setUp");d.attr("title","");var e="../web-static/images/multi_ssid_host_2g.png ../web-static/images/multi_ssid_cmcc.png ../web-static/images/multi_ssid_guest_2g.png ../web-static/images/multi_ssid_cmcc.png ../web-static/images/multi_ssid_host_5g.png ../web-static/images/multi_ssid_cmcc.png ../web-static/images/multi_ssid_guest_5g.png ../web-static/images/multi_ssid_cmcc.png".split(" ");
+gElinkSupport&&(e[1]=e[3]=e[5]=e[7]="../web-static/images/multi_ssid_ctcc.png");for(b=0;b<a.length;b++)(function(a){var b=new Image;b.src=e[a];b.onload=function(){var c=b.width-82;d.eq(a).mouseover(function(a){var d=0;if(document.body.scrollHeight>(window.innerHeight||document.documentElement.clientHeight)){var e=document.createElement("div");e.style.cssText="width: 99px; height: 99px; overflow: scroll; position: absolute; top: -9999px;";document.body.appendChild(e);d=(e.offsetWidth-e.clientWidth)/
+2;document.body.removeChild(e)}var e=(((t=document.documentElement)||(t=document.body.parentNode))&&"number"==typeof t.scrollLeft?t:document.body).scrollLeft,f=(((t=document.documentElement)||(t=document.body.parentNode))&&"number"==typeof t.scrollTop?t:document.body).scrollTop,g=$('<div class="showTips"></div>').append(b);$("body").append(g);a=(a.srcElement||a.target).getBoundingClientRect();$(".showTips").css({position:"absolute",top:a.top+26+f+"px",left:a.left-c+e-d+"px",zIndex:1001})});d.eq(a).mouseleave(function(){$(".showTips").remove()})}})(b)}
+function hb(a){var b={};b[uciMultiSsid.fileName]={};b[uciMultiSsid.fileName][KEY_NAME]=[uciMultiSsid.secName.wlan_multi_ssid_2g_1,uciMultiSsid.secName.wlan_multi_ssid_2g_2,uciMultiSsid.secName.wlan_multi_ssid_5g_1,uciMultiSsid.secName.wlan_multi_ssid_5g_2];b[uciGuestNet.fileName]={};b[uciGuestNet.fileName][KEY_NAME]=[uciGuestNet.secName.wireless2G,uciGuestNet.secName.wireless5G];$.query(b,function(b){var d=!0,e=!0,f=!0,h=[],g={};if(gCustomWifiSwitchSupport||gWifiSwitchSupport&&!gWifiSwitchUseWireless)f=
+a[uciCustomWireless.fileName][uciCustomWireless.dynData.wifi_switch],e=(d="on"==f[uciCustomWireless.dynOptName.enable])&&"on"==f[uciCustomWireless.dynOptName.enable_2g],f=d&&"on"==f[uciCustomWireless.dynOptName.enable_5g];b=[[b[uciMultiSsid.fileName][uciMultiSsid.secName.wlan_multi_ssid_5g_2],uciMultiSsid.optName.encryption,uciMultiSsid.optName.key],[b[uciGuestNet.fileName][uciGuestNet.secName.wireless5G],uciGuestNet.optName.encrypt,uciGuestNet.optName.key],[b[uciMultiSsid.fileName][uciMultiSsid.secName.wlan_multi_ssid_5g_1],
+uciMultiSsid.optName.encryption,uciMultiSsid.optName.key],[a[uciWireless.fileName][uciWireless.dynData.host_5g],uciWireless.optName.keyType,uciWireless.optName.key],[b[uciMultiSsid.fileName][uciMultiSsid.secName.wlan_multi_ssid_2g_2],uciMultiSsid.optName.encryption,uciMultiSsid.optName.key],[b[uciGuestNet.fileName][uciGuestNet.secName.wireless2G],uciGuestNet.optName.encrypt,uciGuestNet.optName.key],[b[uciMultiSsid.fileName][uciMultiSsid.secName.wlan_multi_ssid_2g_1],uciMultiSsid.optName.encryption,
+uciMultiSsid.optName.key],[a[uciWireless.fileName][uciWireless.dynData.host_2g],uciWireless.optName.keyType,uciWireless.optName.key]];for(var k=0;k<b.length;k++){var g={},l=b[k];g.multiSSIDIndex="SSID-"+(8-k);g.wirelessName=l[0].ssid;g.wirelessPwd=0==parseInt(l[0][l[1]])?"无加密":l[0][l[2]];g.multiSSIDBand=4>k?"5GHz":"2.4GHz";d=4>k?f:e;g.multiSSIDStatus=d&&(parseInt(l[0].enable)||"on"==l[0].enable)?"开启":"关闭";g.multiSSIDSetUp="设置方法";h[k]=g}sb(h)})}var w=id("wlanWidth"),g=id("wlanWidth5g"),eb=id("channel"),
+fb=id("channel5g"),Da=id("wlanMode"),ka=id("wlanMode5g"),F=uciWireless.dynData.host_2g,ea=uciWireless.dynData.wds_2g,G=uciWireless.dynData.host_5g,fa=uciWireless.dynData.wds_5g,T=uciWireless.secName.wlanBS,A=!1,C=!1,z=!1,E=!1,B=!1,D=!1,aa=!1,ba=!1,pb="1",qb="0",n=[],O=0,Oa=0,Ka=1,Qa=2,La=3,Pa=4,Ma=5,Ra=6,Na=7,ha="mss",db=id("mssPwd"),da=!1,lb="80MHz+80MHz",L=id("wlanPwd"),M=id("wlanPwd5g"),Sa=!0,V,l={},la={},m={},K;if(gSupportMlo)var Ga={},U=!1;var y=!1,ia=[],ja=[],Ia=[],Ja=[],Ea=[{str:label.wirelessAuto40M,
+value:uciWireless.dynOptValue.bandwidth.auto},{str:label.chanbw20,value:uciWireless.dynOptValue.bandwidth.bw20}],Ta=[{str:label.wpaPskSel,value:uciWireless.dynOptValue.auth.psk},{str:label.wpa2PskSel,value:uciWireless.dynOptValue.auth.psk2},{str:label.wirelessPsk,value:uciWireless.dynOptValue.auth.pskMixed}],jb=[{str:label.aes,value:uciWireless.dynOptValue.cipher.aes},{str:label.tkip,value:uciWireless.dynOptValue.cipher.tkip}],Q=[{str:label.hwmode11bgn,value:uciWireless.dynOptValue.mode.m_11bgn},
+{str:label.hwmode11bg,value:uciWireless.dynOptValue.mode.m_11bg},{str:label.hwmode11n,value:uciWireless.dynOptValue.mode.m_11n},{str:label.hwmode11g,value:uciWireless.dynOptValue.mode.m_11g},{str:label.hwmode11b,value:uciWireless.dynOptValue.mode.m_11b}];g11AxSupport.wlan2g&&Q.unshift({str:label.hwmode11bgn_ax,value:uciWireless.dynOptValue.mode.m_11bgn_ax});g11BeSupport.wlan2g&&Q.unshift({str:label.hwmode11bgn_be,value:uciWireless.dynOptValue.mode.m_11be});var ca=[{str:label.wirelessAuto40M,value:uciWireless.dynOptValue.bandwidth.auto},
+{str:label.chanbw20,value:uciWireless.dynOptValue.bandwidth.bw20}],Va=[{str:label.wirelessAuto80M,value:uciWireless.dynOptValue.bandwidth.auto},{str:label.chanbw20,value:uciWireless.dynOptValue.bandwidth.bw20},{str:label.chanbw40,value:uciWireless.dynOptValue.bandwidth.bw40}],za=[{str:label.wirelessAuto,value:uciWireless.dynOptValue.bandwidth.auto},{str:label.chanbw20,value:uciWireless.dynOptValue.bandwidth.bw20},{str:label.chanbw40,value:uciWireless.dynOptValue.bandwidth.bw40},{str:label.chanbw80Add80,
+value:uciWireless.dynOptValue.bandwidth.bw80Add80}],wa=[{str:label.wirelessAuto160M,value:uciWireless.dynOptValue.bandwidth.auto},{str:label.chanbw20,value:uciWireless.dynOptValue.bandwidth.bw20},{str:label.chanbw40,value:uciWireless.dynOptValue.bandwidth.bw40},{str:label.chanbw80,value:uciWireless.dynOptValue.bandwidth.bw80},{str:label.chanbw160,value:uciWireless.dynOptValue.bandwidth.bw160}],va=[{str:label.chanbw20,value:uciWireless.dynOptValue.bandwidth.bw20},{str:label.chanbw40,value:uciWireless.dynOptValue.bandwidth.bw40},{str:label.chanbw80,value:uciWireless.dynOptValue.bandwidth.bw80}],
+mb=[{str:label.aes,value:uciWireless.dynOptValue.cipher.aes},{str:label.tkip,value:uciWireless.dynOptValue.cipher.tkip}],Ua=[label.wirelessPsk,label.wpaPskSel,label.wpa2PskSel,label.wirelessWpa2PskWpa3Sae,label.wirelessWpa3Sae],S=[{str:label.hwmode11ac,value:uciWireless.dynOptValue.mode.m_11ac},{str:label.hwmode11an,value:uciWireless.dynOptValue.mode.m_11an}];g11AxSupport.wlan5g&&S.unshift({str:label.hwmode11ac_ax,value:uciWireless.dynOptValue.mode.m_11ac_ax});g11BeSupport.wlan5g&&S.unshift({str:label.hwmode11ac_be,
+value:uciWireless.dynOptValue.mode.m_11be_5g});var kb=["auto",36,40,44,48,149,153,157,161,165],H=uciGuestNet.fileName,ma=uciGuestNet.secName.wireless2G,na=uciGuestNet.secName.wireless5G,oa=uciGuestNet.optName.enable;if(gWifiSwitchSupport||gCustomWifiSwitchSupport)$("#wifiSwitchDiv").removeClass("disNone"),gWifiSwitchSplit?$("#wifiSwitchSplit").removeClass("disNone"):$("#wifiSwitchUnity").removeClass("disNone");(gAuthSupport||gAuthSupport2g)&&$("#auth2gDiv").removeClass("disNone");(gAuthSupport||gAuthSupport5g)&&
+$("#auth5gDiv").removeClass("disNone");(gCipherSupport||gCipherSupport2g)&&$("#ciper2gDiv").removeClass("disNone");(gCipherSupport||gCipherSupport5g)&&$("#ciper5gDiv").removeClass("disNone");gMssSupport&&($("#mssDiv").removeClass("disNone"),rb(),$("#multiSSIDDiv .helpBtn").hide());gMultiSSIDSupport&&(gElinkSupport&&($("#multiSSIDHelp .ispName").text(label.chinaTelecom),$("#multiSSIDHelp .ispPlatformName").text(label.chinaTelecomPlatform)),$("#multiSSIDDiv").removeClass("disNone"));gPinWpsSupport&&
+($("#wpsDiv").removeClass("disNone"),gb(ib));id("TWTSwitchOn").onclick=function(){P(F)};id("TWTSwitchOff").onclick=function(){P(F)};id("TWTSwitchOn5g").onclick=function(){P(G)};id("TWTSwitchOff5g").onclick=function(){P(G)};p(q);$("#save").click(W);$("#save5g").click(W);$("#saveBasic").click(W);$("#saveAll").click(function(){function a(){var a=!1;(a=gWifiSwitchSplit?"off"==b[uciWireless.dynOptName.enable_2g]||"off"==b[uciWireless.dynOptName.enable_5g]:"off"==b[uciWireless.dynOptName.enable])?showConfirm(label.closeDirect,
+function(a){!0==a?Ba(b,uciCustomWireless.dynData.wifi_switch):(id("wifiSwitchOnAll").checked=!0,id("wifiSwitchOffAll").checked=!1)}):Ba(b,uciWireless.dynData.wifi_switch)}var b=cb();Ya(la,b)&&a()});$("#genVendorPin").click(pa);$("#saveWpsRouterPin").click(qa);$("#wpsConnect").click(ra);$("#wpsRouterPinOn").click(function(){s("wpsRouterPinCodeUl",!0)});$("#wpsRouterPinOff").click(function(){s("wpsRouterPinCodeUl",!1)});$("#wpsMethodButton").click(function(){s("wpsMethodPinUl",!1)});$("#wpsMethodPin").click(function(){s("wpsMethodPinUl",
+!0)});L.onkeyup=function(){ga(F)};M.onkeyup=function(){ga(G)};$('input[name="wifiUnite"]').on("click",function(){bsSelectChange("wifiUniteOn"==this.id?ENABLE:DISABLE)});gSupportBS&&$(".wifiUnite").removeClass("disNone");id("wifiUniteOn").checked=!1;id("wifiUniteOff").checked=!0}
+(function () {
+    var busy = false, lastClick = 0;
+    function setText(id, text) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        if ("textContent" in el) el.textContent = text;
+        else el.innerText = text;
+    }
+    function setBand(b, bwId, modeId) {
+        var ok = b && b.bw && b.mode;
+        setText(bwId, ok ? b.bw : "未获取到");
+        setText(modeId, ok ? b.mode : "未获取到");
+    }
+    function setResult(d) {
+        setBand(d && d.band24, "wlanNegoBw24", "wlanNegoMode24");
+        setBand(d && d.band5, "wlanNegoBw5", "wlanNegoMode5");
+    }
+    function setFail() {
+        setText("wlanNegoBw24", "读取失败");
+        setText("wlanNegoMode24", "读取失败");
+        setText("wlanNegoBw5", "读取失败");
+        setText("wlanNegoMode5", "读取失败");
+    }
+    $("#wlanNegoBtn").on("click", function () {
+        var btn = this;
+        var now = new Date().getTime();
+        if (busy || now - lastClick < 1000) return;
+        lastClick = now;
+        busy = true;
+        btn.disabled = true;
+        $.setTimeout(function () {
+            var x = new XMLHttpRequest();
+            var host = window.location.hostname || "192.168.5.2";
+            var finished = false;
+            function done() {
+                if (finished) return;
+                finished = true;
+                busy = false;
+                btn.disabled = false;
+            }
+            x.open("GET", "http://" + host + ":8099/wlan_nego?_=" + (new Date().getTime()), true);
+            x.timeout = 5000;
+            x.onreadystatechange = function () {
+                if (x.readyState !== 4) return;
+                if (x.status !== 200) { setFail(); done(); return; }
+                try {
+                    setResult(JSON.parse(x.responseText));
+                } catch (e) {
+                    setFail();
+                }
+                done();
+            };
+            x.onerror = function () { setFail(); done(); };
+            x.ontimeout = function () { setFail(); done(); };
+            x.send();
+        }, 1000);
+    });
+})();
+init();
+</script><style type="text/css">#compatibilityNote2g,#compatibilityNote5g{visibility:visible}input.wlanBroadCase{margin-left:12px}input.wlanSecEnable{margin-left:12px}label.desLblWU{width:296px;font-size:16px;font-weight:bold}table.dataGrid td.setUp{color:#1e96d4;text-decoration:underline}ul.gridLineBs,ul.gridLineMLO{height:auto}ul.gridLineBs #bsTip,ul.gridLineMLO span.mloTip{display:block;width:250px;font-size:12px;color:#fff;line-height:20px;margin-left:260px}ul.gridLineTips{margin-top:8px!important;height:auto;display:none}ul.gridLineTips span{width:225px;margin-left:261px;color:#fff;line-height:18px;font-size:12px;display:block}li{list-style:none;text-align:left}div.display{margin-top:10px;margin-left:260px}span.warnText{color:#fff;font-size:12px;width:210px}ul.gridLineB2{margin-top:10px}div.warnCon{width:16px;height:16px;overflow:hidden;display:inline-block;vertical-align:top}div.warnCon img{margin-top:-187px;margin-left:-467px}
+#wlanNegoBox{margin:0 0 5px 0;text-align:left}
+#wlanNegoBox input.btnA{width:auto;min-width:0;margin-left:0;padding:0 14px;height:35px}
+#wlanNegoTbl{margin-top:12px}
+#wlanNegoTbl td{height:32px;white-space:normal}
+</style>
